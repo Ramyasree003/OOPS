@@ -1,0 +1,25 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int x = sc.nextInt();  // Input batch code
+
+        // Check for negative number
+        boolean isNegative = x < 0;
+        x = Math.abs(x);  // Convert to positive for reversal
+
+        // Convert number to string and reverse
+        String reversedStr = new StringBuilder(String.valueOf(x)).reverse().toString();
+
+        // Convert back to integer (this automatically removes leading zeros)
+        int reversedNum = Integer.parseInt(reversedStr);
+
+        // Reapply negative sign if needed
+        if (isNegative) {
+            reversedNum = -reversedNum;
+        }
+
+        System.out.println(reversedNum);
+    }
+}
